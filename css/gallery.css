@@ -1,0 +1,23 @@
+.photo-grid{width:min(1120px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 24px;align-items:start}
+.memory-card{position:relative;border:0;background:#fff;padding:10px 10px 15px;box-shadow:0 12px 32px #75566518;cursor:pointer;text-align:center;transition:transform .35s,box-shadow .35s;opacity:0;transform:translateY(26px) rotate(var(--tilt,0deg))}
+.memory-card.visible{opacity:1;transform:translateY(0) rotate(var(--tilt,0deg))}
+.memory-card:nth-child(3n+1){--tilt:-2deg}.memory-card:nth-child(3n+2){--tilt:1.5deg}.memory-card:nth-child(3n){--tilt:-1deg}
+.memory-card:hover{z-index:2;transform:translateY(-9px) rotate(0) scale(1.025);box-shadow:0 22px 42px #75566528}
+.memory-card .photo-wrap{overflow:hidden;background:#f3e6e9;aspect-ratio:4/5}
+.memory-card img{width:100%;height:100%;object-fit:cover;transition:transform .65s}
+.memory-card:hover img{transform:scale(1.055)}
+.memory-card span{display:block;padding:12px 4px 0;font:1.3rem var(--script);color:#8b6877}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(48,35,44,.91);display:flex;align-items:center;justify-content:center;gap:22px;padding:60px 24px}
+.lightbox figure{margin:0;max-width:min(78vw,850px);text-align:center}
+.lightbox figure img{max-height:76vh;max-width:100%;object-fit:contain;border:10px solid #fffaf5;box-shadow:0 20px 70px #0004}
+.lightbox figcaption{color:#fff4f5;font:1.5rem var(--script);padding-top:12px}
+.lightbox-close,.lightbox-arrow{border:1px solid #ffffff55;background:#fff;color:#765664;border-radius:50%;width:44px;height:44px;font-size:1.7rem;line-height:1;flex:none}
+.lightbox-close{position:absolute;right:24px;top:20px;font-size:2rem}.lightbox-arrow{background:#fffaf5}
+
+/* Consistent, centered memory cards */
+.photo-grid{justify-items:center;align-items:start}
+.memory-card{width:100%;max-width:245px;min-width:0}
+.memory-card .photo-wrap{width:100%;aspect-ratio:4/5}
+.memory-card img{object-fit:cover;object-position:center}
+.together-grid{grid-template-columns:repeat(3,minmax(0,245px));justify-content:center;justify-items:center;margin-inline:auto}
+.together-grid .memory-card{max-width:245px}

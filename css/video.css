@@ -1,0 +1,33 @@
+
+.video-section{background:linear-gradient(145deg,#f4e8f2 0%,#fff8f2 54%,#f7dfe7 100%)}
+.video-card{width:min(920px,100%);margin:0 auto;padding:clamp(12px,2vw,22px);background:#fffdf9;border:1px solid #ead7df;border-radius:22px;box-shadow:0 24px 65px rgba(107,72,91,.16)}
+.video-topline,.video-bottomline{display:flex;justify-content:space-between;align-items:center;color:#98516c;font-size:.68rem;letter-spacing:.14em;padding:8px 5px 13px}
+.video-bottomline{padding:13px 5px 5px;font-family:var(--script);font-size:1.2rem;letter-spacing:0;color:#8b6b7b}
+.video-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#211b24;border-radius:13px}
+#typedLetter strong{font-weight:800;color:#57404b}
+.letter-paper{font-weight:700}
+
+/* Finished, responsive birthday-film presentation */
+.video-section{padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(70px,9vw,120px)}
+.video-section .section-heading{max-width:760px;margin-inline:auto}
+.video-card{position:relative;overflow:hidden;width:min(980px,100%);padding:clamp(14px,2.2vw,24px);border-radius:30px;background:linear-gradient(145deg,#fffefa,#fff6f5 55%,#f8eaf0);border:1px solid #e8ccd8;box-shadow:0 28px 75px rgba(112,67,91,.18)}
+.video-topline{font-weight:700;font-size:.72rem;letter-spacing:.16em;color:#98516c;padding:5px 6px 16px}
+.video-frame{position:relative;overflow:hidden;border-radius:20px;background:#211923;box-shadow:0 14px 34px rgba(54,31,46,.18)}
+.video-card video{width:100%;aspect-ratio:16/9;display:block;object-fit:contain;background:#211923;border-radius:20px}
+.video-play-hint{position:absolute;inset:auto 12px 56px;text-align:center;color:#fff7fb;font-family:var(--script);font-size:clamp(1.1rem,2.4vw,1.7rem);text-shadow:0 2px 12px #000;pointer-events:none;opacity:.9;transition:opacity .3s}
+.video-play-hint.is-hidden{opacity:0}
+.video-bottomline{font-size:.82rem;padding:17px 6px 5px;color:#92556d}
+.video-status{text-align:center;color:#715c67;font-size:.9rem;line-height:1.6;margin:12px auto 17px;max-width:620px}
+.video-replay-button,.film-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #c989a4;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,#a94f75,#c16b8b);color:#fff;font:700 .9rem 'DM Sans',sans-serif;letter-spacing:.01em;box-shadow:0 10px 25px rgba(151,69,103,.22);cursor:pointer;transition:transform .22s,box-shadow .22s,filter .22s}
+.video-replay-button{display:flex;margin:0 auto 5px}
+.video-replay-button:hover,.film-button:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(151,69,103,.28);filter:saturate(1.08)}
+.video-replay-button:focus-visible,.film-button:focus-visible{outline:3px solid #d9a2b8;outline-offset:4px}
+.wish-actions{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;margin:24px auto 0}
+.wish-actions .celebrate-button,.wish-actions .film-button{margin:0;min-height:52px}
+.wish-actions .film-button{background:#fffaf7;color:#98516c;border-color:#d9a9bb;box-shadow:0 8px 22px rgba(139,89,99,.12)}
+@media(max-width:600px){.video-card{border-radius:20px;padding:10px}.video-frame,.video-card video{border-radius:13px}.video-topline{font-size:.61rem;letter-spacing:.1em}.video-bottomline{font-size:.72rem}.video-status{font-size:.82rem;padding-inline:8px}.video-replay-button,.film-button{width:100%;padding:14px 16px}.wish-actions{width:min(100%,360px);gap:11px}.wish-actions .celebrate-button,.wish-actions .film-button{width:100%}}
+
+/* More polished film call-to-action and responsive controls. */
+.wish-actions .film-button{font-size:.9rem;min-height:54px;padding:15px 25px;background:linear-gradient(135deg,#fffaf5,#f8e5ed);color:#85435f;border:1px solid #cf91a9;box-shadow:0 10px 26px rgba(151,69,103,.16)}
+.wish-actions .film-button:hover{background:linear-gradient(135deg,#f8e5ed,#eee5f6)}
+.video-card{border-color:#dfb9c8;box-shadow:0 28px 75px rgba(112,67,91,.2),0 0 0 5px rgba(255,255,255,.42)}

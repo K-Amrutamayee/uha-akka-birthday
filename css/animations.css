@@ -1,0 +1,143 @@
+@keyframes flowerSway{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-8px)}}
+@keyframes bloomIn{0%{transform:scale(.1) rotate(-90deg);opacity:0}75%{transform:scale(1.12) rotate(8deg)}100%{transform:scale(1);opacity:1}}
+@keyframes flame{to{transform:scale(.8,1.12);filter:brightness(1.12)}}
+@keyframes musicBars{from{height:4px}to{height:15px}}
+@keyframes driftDown{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}10%{opacity:.9}50%{transform:translate3d(var(--drift),50vh,0) rotate(220deg)}100%{transform:translate3d(calc(var(--drift)*-.45),110vh,0) rotate(520deg);opacity:0}}
+@keyframes softFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(5deg)}}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.8;transform:scale(1.2)}}
+.welcome-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 15% 18%,#f6d3e0,transparent 42%),radial-gradient(ellipse at 82% 78%,#e4d8f2,transparent 43%),radial-gradient(ellipse at 50% 100%,#f8e6c9,transparent 42%),#fff8f2;transition:opacity .9s,visibility .9s}
+.welcome-screen.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+/* Welcome screen: keep the complete title and action comfortably inside the viewport. */
+.welcome-content{position:relative;z-index:2;text-align:center;width:min(92vw,760px);max-width:760px;max-height:calc(100svh - 40px);overflow:visible;padding:clamp(14px,3vh,28px) 22px;animation:softFloat 7s ease-in-out infinite}
+.flower-mark{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.1;color:#c27b94;animation:bloomIn 1.3s both}
+.welcome-content .eyebrow{font-size:clamp(.56rem,.9vw,.72rem);margin:10px 0 14px;letter-spacing:.19em}
+.welcome-content h1{font:500 clamp(2.7rem,6vw,5rem)/1.02 var(--serif);margin:8px 0 12px;color:var(--ink);letter-spacing:-.035em}
+.welcome-content h1 span{display:block;font:clamp(3.8rem,9vw,7rem)/1.02 var(--script);color:var(--rose);margin-top:2px;letter-spacing:0}
+.welcome-note{max-width:430px;margin:clamp(10px,2vh,18px) auto clamp(15px,2.6vh,26px);color:#705d67;font-size:clamp(.85rem,1.3vw,1rem);line-height:1.55}
+.welcome-content .primary-button{padding:13px 24px;font-size:.85rem}
+.welcome-content .tap-note{margin:10px 0 0;font-size:.66rem}
+.tap-note{font-size:.7rem;letter-spacing:.12em;color:#a18c95;margin-top:16px}
+.welcome-flower{position:absolute;color:#d79bad;opacity:.45;font-size:clamp(5rem,14vw,12rem);animation:softFloat 8s ease-in-out infinite}
+.flower-one{left:5%;top:12%}.flower-two{right:7%;bottom:9%;color:#b6a5d2;animation-delay:1.5s}.flower-three{right:17%;top:12%;font-size:4rem;color:#b1c7ad}
+.petal-layer{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.falling-petal{position:absolute;top:-35px;left:var(--left);width:var(--size);height:calc(var(--size)*1.35);border-radius:80% 5% 80% 10%;background:var(--petal);opacity:.75;filter:drop-shadow(0 2px 2px #946d7b15);animation:driftDown var(--duration) linear forwards;animation-delay:var(--delay)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.confetti-piece{position:fixed;z-index:80;top:-18px;left:var(--x);width:8px;height:13px;background:var(--c);border-radius:2px;pointer-events:none;animation:driftDown var(--duration) ease-in forwards}
+
+@media(max-width:680px){
+  .welcome-content{width:94vw;padding:18px 12px}
+  .welcome-content h1{font-size:clamp(2.55rem,11vw,4rem);line-height:1.04}
+  .welcome-content h1 span{font-size:clamp(4rem,17vw,6rem);line-height:1.05}
+  .welcome-content .eyebrow{font-size:.56rem;letter-spacing:.14em}
+  .welcome-note{max-width:310px;font-size:.86rem}
+  .welcome-flower{font-size:clamp(3.5rem,13vw,6rem)}
+}
+@media(max-height:650px){
+  .welcome-content{padding:8px 18px}
+  .flower-mark{font-size:2rem}
+  .welcome-content .eyebrow{margin:5px 0 8px}
+  .welcome-content h1{font-size:clamp(2.2rem,7vh,3.8rem);margin:4px 0}
+  .welcome-content h1 span{font-size:clamp(3.1rem,10vh,5rem)}
+  .welcome-note{margin:8px auto 12px}
+  .welcome-content .tap-note{margin-top:6px}
+}
+
+.welcome-sprinkles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.welcome-sprinkle{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:var(--shape,50%);background:var(--c);opacity:.82;box-shadow:0 0 13px color-mix(in srgb,var(--c),transparent 18%);transform:rotate(var(--rotation,0deg));animation:sprinkleFloat var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes sprinkleFloat{from{transform:translate3d(0,0,0) scale(.75)}to{transform:translate3d(var(--dx),-24px,0) scale(1.2)}}
+.welcome-content{animation:none}
+.welcome-flower{filter:drop-shadow(0 7px 14px #b76f8a20)}
+
+/* More visible, celebratory sprinkles on the welcome screen. */
+.welcome-sprinkle:nth-child(5n){width:var(--s);height:calc(var(--s)*2.1);}
+.welcome-sprinkle:nth-child(7n){box-shadow:0 0 0 2px color-mix(in srgb,var(--c),transparent 55%),0 0 18px color-mix(in srgb,var(--c),transparent 12%);}
+.welcome-sprinkle:nth-child(11n){opacity:.95;}
+
+
+/* High-contrast celebratory welcome palette: richer pink, lilac, peach and sage */
+.welcome-screen{
+ background:
+ radial-gradient(ellipse at 8% 14%,rgba(241,167,194,.78) 0,transparent 38%),
+ radial-gradient(ellipse at 91% 18%,rgba(190,169,226,.62) 0,transparent 39%),
+ radial-gradient(ellipse at 82% 88%,rgba(244,202,151,.62) 0,transparent 40%),
+ radial-gradient(ellipse at 15% 85%,rgba(174,210,179,.55) 0,transparent 38%),
+ linear-gradient(135deg,#fff0e9 0%,#fbe0eb 48%,#eee4fa 100%);
+}
+.welcome-content h1{color:#402536;text-shadow:0 2px 0 rgba(255,255,255,.45)}
+.welcome-content h1 span{color:#a33e6d;text-shadow:0 3px 14px rgba(163,62,109,.14)}
+.welcome-note{color:#604957}
+.flower-mark{color:#ad4e79;text-shadow:0 5px 16px rgba(173,78,121,.22)}
+.welcome-flower{opacity:.68;color:#d17c9f;text-shadow:0 8px 25px rgba(164,69,111,.22)}
+.flower-two{color:#9c83c5}
+.flower-three{color:#729d7b}
+.welcome-sprinkle{opacity:.98;box-shadow:0 0 0 1px rgba(255,255,255,.65),0 2px 10px rgba(95,53,78,.14),0 0 18px color-mix(in srgb,var(--c),transparent 8%)}
+.welcome-sprinkle:nth-child(3n){width:calc(var(--s)*1.35);height:calc(var(--s)*1.35)}
+.welcome-sprinkle:nth-child(5n){height:calc(var(--s)*2.8);border-radius:5px}
+.welcome-sprinkle:nth-child(7n){opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.72),0 0 20px var(--c)}
+
+
+/* Final opening-screen makeover: vivid pastel garden, visible confetti and soft shimmer. */
+.welcome-screen{
+ isolation:isolate;
+ background:
+   radial-gradient(circle at 12% 18%,rgba(239,151,184,.58) 0 10%,transparent 32%),
+   radial-gradient(circle at 88% 20%,rgba(177,151,220,.52) 0 9%,transparent 31%),
+   radial-gradient(circle at 82% 88%,rgba(245,199,133,.52) 0 11%,transparent 33%),
+   radial-gradient(circle at 14% 84%,rgba(157,202,164,.46) 0 9%,transparent 30%),
+   linear-gradient(135deg,#fff0e8 0%,#f9dce8 43%,#eee4fb 76%,#fff0dc 100%);
+}
+.welcome-screen:before,.welcome-screen:after{
+ content:"";position:absolute;pointer-events:none;border-radius:50%;z-index:0;
+ width:min(54vw,650px);aspect-ratio:1;filter:blur(2px);
+ border:1px solid rgba(255,255,255,.65);
+ box-shadow:0 0 0 22px rgba(255,255,255,.10),0 0 0 48px rgba(255,255,255,.08),0 0 70px rgba(181,112,151,.12);
+ animation:welcomeHalo 12s ease-in-out infinite alternate;
+}
+.welcome-screen:before{left:-20%;top:-38%}
+.welcome-screen:after{right:-22%;bottom:-42%;animation-delay:-5s}
+@keyframes welcomeHalo{from{transform:scale(.88) rotate(-8deg);opacity:.45}to{transform:scale(1.12) rotate(12deg);opacity:.9}}
+.welcome-glow{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(rgba(255,255,255,.8) 1px,transparent 2px);background-size:83px 83px,137px 137px;background-position:0 0,37px 52px;opacity:.48;animation:glowDrift 24s linear infinite}
+@keyframes glowDrift{to{background-position:83px 83px,174px 189px}}
+.welcome-sprinkles{z-index:1;display:block;pointer-events:none}
+.welcome-sprinkle{display:block;opacity:1;z-index:1;will-change:transform;box-shadow:0 0 0 1px rgba(255,255,255,.72),0 3px 9px rgba(88,48,75,.17),0 0 17px color-mix(in srgb,var(--c),transparent 12%);animation:sprinkleFloat var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
+.welcome-sprinkle:nth-child(4n){width:calc(var(--s)*.72);height:calc(var(--s)*2.4);border-radius:5px}
+.welcome-sprinkle:nth-child(6n){width:calc(var(--s)*1.5);height:calc(var(--s)*1.5)}
+.welcome-sprinkle:nth-child(9n){filter:drop-shadow(0 0 5px #fff);opacity:1}
+.welcome-content{z-index:3}
+.welcome-flower{z-index:2;opacity:.72;filter:drop-shadow(0 8px 18px rgba(139,69,105,.18))}
+.welcome-content .primary-button{background:linear-gradient(110deg,#a83f70,#cf6792 52%,#8f6ab3);color:white;border:1px solid rgba(255,255,255,.65);box-shadow:0 13px 32px rgba(151,58,105,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.welcome-content .primary-button:hover{transform:translateY(-3px);filter:saturate(1.12);box-shadow:0 18px 36px rgba(151,58,105,.34)}
+.welcome-content .tap-note{color:#855d72}
+
+
+/* Clean, airy welcome screen: restrained pastel garden and a few drifting confetti flecks. */
+.welcome-screen{
+ background:
+   radial-gradient(ellipse at 12% 18%,rgba(241,190,207,.48),transparent 38%),
+   radial-gradient(ellipse at 88% 20%,rgba(207,194,230,.42),transparent 39%),
+   radial-gradient(ellipse at 80% 88%,rgba(245,220,180,.38),transparent 38%),
+   linear-gradient(135deg,#fff8f2 0%,#fbedf1 52%,#f2edf8 100%);
+}
+.welcome-screen:before,.welcome-screen:after{display:none}
+.welcome-glow{opacity:.18;background-size:130px 130px,190px 190px;animation:glowDrift 38s linear infinite}
+.welcome-content{z-index:3}
+.welcome-content h1{color:#493541}
+.welcome-content h1 span{color:#a75d7b}
+.welcome-note{color:#796773}
+.welcome-flower{opacity:.34;filter:none;text-shadow:none;font-size:clamp(4rem,10vw,8rem)}
+.flower-one{left:7%;top:15%}
+.flower-two{right:8%;bottom:13%}
+.flower-three{right:19%;top:16%;font-size:3rem;opacity:.3}
+.welcome-sprinkles{z-index:1}
+.welcome-sprinkle{
+ opacity:.68!important;
+ box-shadow:0 1px 5px rgba(95,62,80,.10)!important;
+ filter:none!important;
+ animation:sprinkleFloat var(--t) ease-in-out infinite alternate;
+}
+.welcome-sprinkle:nth-child(4n){width:3px!important;height:9px!important;border-radius:3px}
+.welcome-sprinkle:nth-child(6n){width:5px!important;height:5px!important}
+.welcome-sprinkle:nth-child(9n){opacity:.8!important}
+.welcome-content .primary-button{background:linear-gradient(110deg,#ad6382,#c17f98);box-shadow:0 8px 22px rgba(151,91,119,.18)}
+.welcome-content .primary-button:hover{transform:translateY(-2px);filter:none;box-shadow:0 11px 26px rgba(151,91,119,.22)}
